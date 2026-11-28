@@ -22,4 +22,14 @@ public interface GardenerRepository extends JpaRepository<Gardener, Long> {
             where o.status = :status
             """)
     List<Gardener> gardenersWithOfferStatus(@Param("status") OfferStatus status);
+
+    // LAB 04 · P3: zestawienie dla każdego ogrodu: nazwa, liczba działkowców, łączna powierzchnia działek (m²);
+    // od największej liczby działkowców, przy remisie alfabetycznie. Wynik to projekcja GardenStats, nie encja.
+    @Query("""
+            select a.name as gardenName, count(g) as gardeners, sum(g.plotAreaM2) as totalAreaM2
+            from Gardener g join g.garden a
+            group by a.name
+            order by count(g) desc, a.name asc
+            """)
+    List<GardenStats> gardenStats();
 }
