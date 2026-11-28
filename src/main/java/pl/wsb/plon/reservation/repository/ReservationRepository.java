@@ -15,4 +15,8 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 
     // ile rezerwacji ma oferta: przez relację Reservation.offer do kolumny offer.id
     long countByOffer_Id(Long offerId);
+
+    // LAB 04 · P1: rezerwacje ofert podanej uprawy, od najwcześniejszej daty odbioru;
+    // przez relację Reservation.offer do kolumny offer.crop_name, sortowanie po reservation.pickup_date
+    List<Reservation> findByOffer_CropNameOrderByPickupDateAsc(String cropName);
 }
