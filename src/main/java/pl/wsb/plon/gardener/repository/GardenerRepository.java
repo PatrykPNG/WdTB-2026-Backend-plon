@@ -1,10 +1,25 @@
 package pl.wsb.plon.gardener.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import pl.wsb.plon.gardener.entity.Gardener;
+import pl.wsb.plon.offer.entity.OfferStatus;
+
+import java.util.List;
 
 /**
- * Repozytorium działkowców: gotowe findAll, findById, save, delete z JpaRepository.
+ * Repozytorium działkowców: gotowe findAll, findById, save, delete z JpaRepository
+ * oraz zapytania JPQL dla pytań inwestora (LAB 04).
  */
 public interface GardenerRepository extends JpaRepository<Gardener, Long> {
+
+    // LAB 04 · P2: działkowcy, którzy mają co najmniej jedną ofertę o podanym statusie; każdy raz (distinct).
+    // Warunek dotyczy ofert (druga strona relacji Offer.gardener), więc join od Offer do Gardener.
+    @Query("""
+            select distinct g
+            from Offer o join o.gardener g
+            where o.status = :status
+            """)
+    List<Gardener> gardenersWithOfferStatus(@Param("status") OfferStatus status);
 }
