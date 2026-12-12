@@ -1,0 +1,29 @@
+### LAB 05: ręczne sprawdzanie API (IntelliJ: zielona strzałka obok żądania; aplikacja musi działać)
+
+### lista działkowców → 200
+GET http://localhost:8080/api/gardeners
+
+### dodanie działkowca: Kuba (konto 2) w ROD Malwa (ogród 1) → 201 + nagłówek Location
+POST http://localhost:8080/api/gardeners
+Content-Type: application/json
+
+{ "fullName": "Kuba Nowak", "phone": "600555666", "plotNumber": "28",
+  "plotAreaM2": 200, "accountId": 2, "gardenId": 1 }
+
+### konto Patryka (3) ma już działkowca → 409
+POST http://localhost:8080/api/gardeners
+Content-Type: application/json
+
+{ "fullName": "Patryk Ostrowski", "plotNumber": "99", "accountId": 3, "gardenId": 1 }
+
+### nieistniejący ogród → 404
+POST http://localhost:8080/api/gardeners
+Content-Type: application/json
+
+{ "fullName": "Sąsiad", "plotNumber": "5", "accountId": 5, "gardenId": 999 }
+
+### puste imię i ujemna powierzchnia → 400 (walidacja @Valid)
+POST http://localhost:8080/api/gardeners
+Content-Type: application/json
+
+{ "fullName": "", "plotNumber": "5", "plotAreaM2": -10, "accountId": 5, "gardenId": 1 }
