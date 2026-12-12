@@ -6,6 +6,7 @@ import pl.wsb.plon.account.domain.UserAccount;
 import pl.wsb.plon.account.repository.UserAccountRepository;
 import pl.wsb.plon.garden.entity.AllotmentGarden;
 import pl.wsb.plon.garden.repository.AllotmentGardenRepository;
+import pl.wsb.plon.gardener.dto.GardenReportDTO;
 import pl.wsb.plon.gardener.dto.GardenerResponseDTO;
 import pl.wsb.plon.gardener.dto.NewGardenerRequestDTO;
 import pl.wsb.plon.gardener.entity.Gardener;
@@ -38,6 +39,18 @@ public class GardenerService {
     // GET /api/gardeners: wszyscy działkowcy; encje z bazy → DTO
     public List<GardenerResponseDTO> all() {
         return gardeners.findAll().stream().map(GardenerResponseDTO::from).toList();
+    }
+
+    // GET /api/gardeners/{id}: jeden działkowiec; brak → NotFoundException → 404 (ApiErrors.notFound)
+    public GardenerResponseDTO byId(Long id) {
+        Gardener gardener = gardeners.findById(id)
+                .orElseThrow(() -> new NotFoundException("Działkowiec", id));
+        return GardenerResponseDTO.from(gardener);
+    }
+
+    // GET /api/gardeners/report: pytanie P3 (zapytanie GROUP BY z LAB 04) → wiersze raportu jako DTO
+    public List<GardenReportDTO> report() {
+        return gardeners.gardenStats().stream().map(GardenReportDTO::from).toList();
     }
 
     // POST /api/gardeners: DTO żądania → sprawdzenie reguł → encja → zapis → DTO odpowiedzi
