@@ -14,6 +14,9 @@ import java.util.List;
  */
 public interface GardenerRepository extends JpaRepository<Gardener, Long> {
 
+    // LAB 05: czy konto ma już działkowca? (@OneToOne: jedno konto = jeden działkowiec); reguła przy dodawaniu (409)
+    boolean existsByAccount_Id(Long accountId);
+
     // LAB 04 · P2: działkowcy, którzy mają co najmniej jedną ofertę o podanym statusie; każdy raz (distinct).
     // Warunek dotyczy ofert (druga strona relacji Offer.gardener), więc join od Offer do Gardener.
     @Query("""
