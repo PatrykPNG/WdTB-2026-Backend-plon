@@ -3,6 +3,15 @@
 ### lista działkowców → 200
 GET http://localhost:8080/api/gardeners
 
+### jeden działkowiec (Patryk, id 1) → 200
+GET http://localhost:8080/api/gardeners/1
+
+### nieistniejący działkowiec → 404 (ProblemDetail z ApiErrors)
+GET http://localhost:8080/api/gardeners/999
+
+### raport P3: ile działkowców i m² w każdym ogrodzie → 200, 3 ogrody
+GET http://localhost:8080/api/gardeners/report
+
 ### dodanie działkowca: Kuba (konto 2) w ROD Malwa (ogród 1) → 201 + nagłówek Location
 POST http://localhost:8080/api/gardeners
 Content-Type: application/json
